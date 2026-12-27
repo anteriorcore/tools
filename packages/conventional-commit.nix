@@ -16,7 +16,7 @@ writeShellApplication {
     LOCALE_ARCHIVE = "${lib.getLib glibcLocales}/lib/locale/locale-archive";
   };
   text = ''
-    reg='^(build|chore|ci|docs|feat|fix|perf|p?refactor|revert|style|test)(\([\w/-]+\))?!?: '
+    reg='^(build|chore|ci|docs|feat|fix|perf|p?refactor|revert|style|test)(\([\w/,-]+\))?!?: '
     if ! grep -P "$reg"; then
       printf "Message must match conventional commit pattern:\n\n%s\n" "$reg"
       exit 1
@@ -47,6 +47,7 @@ writeShellApplication {
       echo 'feat(foo_bar): bar' | $target
       echo 'feat(FooBar): bar' | $target
       echo 'feat(foo/bar): bar' | $target
+      echo 'feat(foo,bar): baz' | $target
 
       ! echo 'foobar' | $target
       ! echo 'lala: blabla' | $target
